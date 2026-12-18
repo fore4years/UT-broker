@@ -1,4 +1,0 @@
-    Checking resp v0.1.0 (C:\Users\21074\RustroverProjects\resp)
-error: could not compile `resp` (bin "resp") due to 6 previous errors; 3 warnings emitted
-warning: build failed, waiting for other jobs to finish...
-error: could not compile `resp` (bin "resp" test) due to 6 previous errors; 3 warnings emitted
