@@ -1,0 +1,35 @@
+[[data-source]]
+comment = ""
+database = ""
+driver = "mysql"
+host = "81.69.46.160"
+id = "8f7b7c24-2dd8-4f63-a869-e5f6b1b4694a"
+name = "root@81.69.46.160"
+port = 3306
+properties = []
+readOnly = false
+savePassword = true
+ssl = "prefer"
+sslCaFile = ""
+sslCertFile = ""
+sslKeyFile = ""
+url = ""
+urlOnly = false
+user = "root"
+vendor = ""
+
+[data-source.introspection]
+allDatabases = true
+allSchemas = true
+databases = []
+objectFilter = ""
+schemas = []
+showSystem = false
+showTemplates = false
+
+[data-source.options]
+defaultSchema = ""
+singleDatabase = false
+startupScript = ""
+timeZone = ""
+transaction = "auto"

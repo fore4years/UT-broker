@@ -1,0 +1,41 @@
+[broker]
+ingress_addr = "0.0.0.0:9000"   # 客户端连入
+egress_addr  = "0.0.0.0:9001"   # 下游连入接收
+admin_addr = "127.0.0.1:9900"
+
+mode = "long"                   # long | short
+
+[forward]
+# 出口策略：broadcast（广播给所有已连下游）| round_robin | single
+strategy = "broadcast"
+
+[log]
+level = "info"
+file = "broker"
+
+[frame]
+enabled = false
+# 模式：fixed_header | delimiter
+mode = "fixed_header"
+
+# 固定头模式参数（最常见：总长 + 命令字 + 负载，或者 长度字段 + 负载）
+[frame.fixed_header]
+# 长度字段位置（字节偏移）
+len_offset = 0
+# 长度字段占几个字节：2 或 4
+len_size = 4
+# 字节序：big | little
+endian = "big"
+# 长度字段代表的是“整个帧长”还是“仅 payload 长度”
+len_type = "payload"     # total | payload
+# 长度计算修正值（有的协议长度包含头自身）
+len_adjust = 0
+# 是否有校验（crc16/crc32/none）
+checksum = "none"
+# 最大帧长限制，防止恶意包
+max_frame_size = 1048576
+
+# 如果是分隔符模式（比如 \r\n 或 \x00 结尾）
+# [frame.delimiter]
+# delimiter = "\r\n"
+# max_frame_size = 65536
